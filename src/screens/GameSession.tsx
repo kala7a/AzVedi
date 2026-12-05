@@ -131,7 +131,12 @@ export default function GameSession({ category, difficulty, onFinish, onExit }: 
           />
         )}
         {exercise.type === 'blend' && (
-          <BlendExercise target={exercise.target} cursive={exercise.cursive} onComplete={handleRoundComplete} />
+          <BlendExercise
+            target={exercise.target}
+            options={exercise.options}
+            cursive={exercise.cursive}
+            onComplete={handleRoundComplete}
+          />
         )}
         {exercise.type === 'build' && (
           <BuildWordExercise

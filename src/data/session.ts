@@ -82,7 +82,10 @@ function buildReadingSession(category: 'syllables' | 'words', difficulty: Diffic
     .slice(0, ROUND_COUNT)
     .map((target): Exercise => {
       const type = types[Math.floor(Math.random() * types.length)]
-      if (type === 'blend') return { type, target, cursive: hard }
+      if (type === 'blend') {
+        // Sound buttons, so the same three-at-most as the other sound rounds.
+        return { type, target, options: pickReadOptions(target, pool, hard ? 3 : 2, difficulty), cursive: hard }
+      }
       if (type === 'build') return { type, target, tiles: buildTiles(target.text, hard ? BUILD_EXTRA_TILES : 0), cursive: hard }
       // Sound buttons each have to be listened to and remembered, and written
       // words are stacked one per row, so both stop at three; the rest fit four.
