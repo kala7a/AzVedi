@@ -18,7 +18,12 @@ const word = (text: string, emoji: string): ReadItem => ({ kind: 'word', text, e
 
 /**
  * Words a child can both read and recognise from a picture. Every emoji is
- * used once, so a picture never fits two of the words on screen.
+ * used once, so a picture never fits two of the words on screen, and no two
+ * pictures are near enough alike to mix up (no bull beside the cow).
+ *
+ * At most six letters, so a word's slots in the spelling round fit across a
+ * phone. Emoji from Unicode 12 (2019) or earlier, so older phones draw them
+ * rather than an empty box.
  */
 const WORDS: ReadItem[] = [
   word('кон', '🐴'),
@@ -29,6 +34,11 @@ const WORDS: ReadItem[] = [
   word('зъб', '🦷'),
   word('мед', '🍯'),
   word('сок', '🧃'),
+  word('лук', '🧅'),
+  word('чай', '🍵'),
+  word('рак', '🦀'),
+  word('кит', '🐋'),
+  word('шал', '🧣'),
   word('риба', '🐟'),
   word('жаба', '🐸'),
   word('гъба', '🍄'),
@@ -51,6 +61,18 @@ const WORDS: ReadItem[] = [
   word('пиле', '🐥'),
   word('змия', '🐍'),
   word('яйце', '🥚'),
+  word('крак', '🦵'),
+  word('ръка', '✋'),
+  word('орел', '🦅'),
+  word('лама', '🦙'),
+  word('паяк', '🕷️'),
+  word('диня', '🍉'),
+  word('киви', '🥝'),
+  word('пица', '🍕'),
+  word('супа', '🍲'),
+  word('свещ', '🕯️'),
+  word('стол', '🪑'),
+  word('дъга', '🌈'),
   word('котка', '🐱'),
   word('мишка', '🐭'),
   word('мечка', '🐻'),
@@ -75,6 +97,29 @@ const WORDS: ReadItem[] = [
   word('чадър', '☂️'),
   word('цвете', '🌸'),
   word('сърце', '❤️'),
+  word('зебра', '🦓'),
+  word('устни', '👄'),
+  word('прасе', '🐷'),
+  word('охлюв', '🐌'),
+  word('круша', '🍐'),
+  word('лимон', '🍋'),
+  word('ягода', '🍓'),
+  word('мляко', '🥛'),
+  word('кутия', '📦'),
+  word('писмо', '✉️'),
+  word('очила', '👓'),
+  word('рокля', '👗'),
+  word('чорап', '🧦'),
+  word('чанта', '👜'),
+  word('легло', '🛏️'),
+  word('врата', '🚪'),
+  word('кораб', '🚢'),
+  word('мотор', '🏍️'),
+  word('облак', '☁️'),
+  word('палма', '🌴'),
+  word('лебед', '🦢'),
+  word('пуйка', '🦃'),
+  word('сапун', '🧼'),
   word('слънце', '☀️'),
   word('звезда', '⭐'),
   word('ракета', '🚀'),
@@ -83,6 +128,20 @@ const WORDS: ReadItem[] = [
   word('патица', '🦆'),
   word('делфин', '🐬'),
   word('ананас', '🍍'),
+  word('камила', '🐪'),
+  word('лисица', '🦊'),
+  word('мравка', '🐜'),
+  word('морков', '🥕'),
+  word('череша', '🍒'),
+  word('бонбон', '🍬'),
+  word('лъжица', '🥄'),
+  word('китара', '🎸'),
+  word('обувка', '👟'),
+  word('корона', '👑'),
+  word('ножица', '✂️'),
+  word('камион', '🚚'),
+  word('колело', '🚲'),
+  word('кактус', '🌵'),
 ]
 
 /** Easy reads only the short words; hard reads them all. */
