@@ -24,6 +24,11 @@ export function pickWordOption(letter: BgLetter): WordOption {
   return letter.words[Math.floor(Math.random() * letter.words.length)]
 }
 
+/** The alphabet entry for a letter of either case, e.g. from inside a word. */
+export function letterFor(ch: string): BgLetter | undefined {
+  return ALPHABET.find((l) => l.letter === ch.toUpperCase())
+}
+
 /** The glyph to show for a letter in a round, capital or small. */
 export function glyphFor(letter: BgLetter, lowercase: boolean): string {
   return lowercase ? letter.letter.toLowerCase() : letter.letter

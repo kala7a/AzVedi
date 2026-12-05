@@ -5,6 +5,8 @@ import ChoiceExercise from './ChoiceExercise'
 import WordExercise from './WordExercise'
 import SoundPickExercise from './SoundPickExercise'
 import ReadPickExercise from './ReadPickExercise'
+import BlendExercise from './BlendExercise'
+import BuildWordExercise from './BuildWordExercise'
 import CursiveGlyph from '../components/CursiveGlyph'
 import HoldToExitButton from '../components/HoldToExitButton'
 import Written from '../components/Written'
@@ -124,6 +126,17 @@ export default function GameSession({ category, difficulty, onFinish, onExit }: 
             mode={exercise.type}
             target={exercise.target}
             options={exercise.options}
+            cursive={exercise.cursive}
+            onComplete={handleRoundComplete}
+          />
+        )}
+        {exercise.type === 'blend' && (
+          <BlendExercise target={exercise.target} cursive={exercise.cursive} onComplete={handleRoundComplete} />
+        )}
+        {exercise.type === 'build' && (
+          <BuildWordExercise
+            target={exercise.target}
+            tiles={exercise.tiles}
             cursive={exercise.cursive}
             onComplete={handleRoundComplete}
           />

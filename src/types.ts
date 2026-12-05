@@ -75,6 +75,25 @@ export interface PictureExercise extends ReadRound {
   type: 'picture'
 }
 
+/**
+ * A syllable's two letters, apart. The child taps each to hear it, then they
+ * slide together and the syllable is read. Practice, so always won.
+ */
+export interface BlendExercise {
+  type: 'blend'
+  target: ReadItem
+  cursive: boolean
+}
+
+/** Hear a word and see its picture, tap its letters in order to spell it. */
+export interface BuildExercise {
+  type: 'build'
+  target: ReadItem
+  /** The word's letters shuffled, plus any extra letters that aren't in it. */
+  tiles: string[]
+  cursive: boolean
+}
+
 export type Exercise =
   | TraceExercise
   | ChoiceExercise
@@ -83,6 +102,8 @@ export type Exercise =
   | ListenExercise
   | SoundExercise
   | PictureExercise
+  | BlendExercise
+  | BuildExercise
 
 export interface RoundResult {
   exercise: Exercise

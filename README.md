@@ -42,6 +42,12 @@ child doesn't leave by accident.
    picks the sound button that reads it, then presses „Готово“.
 3. **What does it say** (words only) — a word is shown written, with nothing
    read aloud, and the child picks its picture.
+4. **Blend** (syllables only) — a syllable's two letters sit apart; the
+   child taps each to hear it, then they slide together and the syllable is
+   read. This one shows rather than tests, so it always counts as won.
+5. **Spell the word** (words only) — a word is read beside its picture, and
+   the child taps shuffled letter tiles in order to fill its slots. Трудно
+   adds two letters that aren't in the word.
 
 Лесно offers 2 options that look nothing like the answer; Трудно offers 3–4
 that share letters with it, and uses more syllables and longer words.
