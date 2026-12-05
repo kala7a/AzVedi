@@ -97,7 +97,10 @@ export default function BuildWordExercise({ target, tiles, cursive, onComplete }
         })}
       </div>
 
-      <div className="grid w-full max-w-xs grid-cols-4 gap-3">
+      {/* Centred rows of up to four, rather than a four-column grid: a grid
+          leaves a short row (three tiles, or the last of seven) hugging the
+          left edge. Used tiles keep their place, so nothing shifts mid-word. */}
+      <div className="flex w-full max-w-xs flex-wrap justify-center gap-3">
         {tiles.map((ch, i) => {
           const isUsed = used.includes(i)
           return (
@@ -106,7 +109,7 @@ export default function BuildWordExercise({ target, tiles, cursive, onComplete }
               onPress={() => handleTile(i)}
               disabled={done || isUsed}
               aria-label={`Буква ${ch}`}
-              className={`flex aspect-square items-center justify-center rounded-2xl bg-white text-4xl font-extrabold text-violet-700 shadow-md transition active:scale-95 ${
+              className={`flex aspect-square w-[calc(25%-0.5625rem)] items-center justify-center rounded-2xl bg-white text-4xl font-extrabold text-violet-700 shadow-md transition active:scale-95 ${
                 isUsed ? 'invisible' : ''
               } ${shakeIndex === i ? 'animate-shake bg-rose-200' : ''}`}
             >
