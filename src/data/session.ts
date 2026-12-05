@@ -56,16 +56,34 @@ function pickReadOptions(target: ReadItem, pool: ReadItem[], count: number, diff
   return shuffle([target, ...ranked.slice(0, count - 1)])
 }
 
+/** Extra letters for a spelling round on hard, so the last tile isn't a given. */
+const BUILD_EXTRA_TILES = 2
+
+function buildTiles(word: string, extras: number): string[] {
+  const spare = shuffle(ALPHABET.map((l) => l.letter.toLowerCase()).filter((ch) => ch !== 'ь' && !word.includes(ch)))
+  const letters = [...word, ...spare.slice(0, extras)]
+  // A shuffle that comes out already spelled would leave nothing to do.
+  let tiles = shuffle(letters)
+  while (tiles.slice(0, word.length).join('') === word) tiles = shuffle(letters)
+  return tiles
+}
+
 function buildReadingSession(category: 'syllables' | 'words', difficulty: Difficulty): Exercise[] {
   const hard = difficulty === 'hard'
   const pool = category === 'syllables' ? (hard ? HARD_SYLLABLES : EASY_SYLLABLES) : hard ? HARD_WORDS : EASY_WORDS
-  // Syllables have no picture to match against.
-  const types = category === 'syllables' ? (['listen', 'sound'] as const) : (['listen', 'sound', 'picture'] as const)
+  // Syllables have no picture to match against, and words are spelled
+  // rather than blended.
+  const types =
+    category === 'syllables'
+      ? (['listen', 'sound', 'blend'] as const)
+      : (['listen', 'sound', 'picture', 'build'] as const)
 
   return shuffle(pool)
     .slice(0, ROUND_COUNT)
     .map((target): Exercise => {
       const type = types[Math.floor(Math.random() * types.length)]
+      if (type === 'blend') return { type, target, cursive: hard }
+      if (type === 'build') return { type, target, tiles: buildTiles(target.text, hard ? BUILD_EXTRA_TILES : 0), cursive: hard }
       // Sound buttons each have to be listened to and remembered, and written
       // words are stacked one per row, so both stop at three; the rest fit four.
       const hardCount = type === 'sound' || (type === 'listen' && category === 'words') ? 3 : 4

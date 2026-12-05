@@ -115,3 +115,17 @@ body {
 .animate-sound-wave {
   animation: sound-wave 0.6s ease-in-out infinite;
 }
+
+@keyframes hint-pulse {
+  0%,
+  100% {
+    border-color: rgb(167 139 250);
+  }
+  50% {
+    border-color: rgb(124 58 237);
+  }
+}
+
+.animate-hint {
+  animation: hint-pulse 1s ease-in-out infinite;
+}
