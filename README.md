@@ -42,9 +42,11 @@ child doesn't leave by accident.
    picks the sound button that reads it, then presses „Готово“.
 3. **What does it say** (words only) — a word is shown written, with nothing
    read aloud, and the child picks its picture.
-4. **Blend** (syllables only) — a syllable's two letters sit apart; the
-   child taps each to hear it, then they slide together and the syllable is
-   read. This one shows rather than tests, so it always counts as won.
+4. **Blend** (syllables only) — a syllable's two letters sit apart and are
+   said one after the other („Буквата мъ“, „Буквата а“); either can be
+   tapped again, and „Чуй пак“ says both. The child picks which of the
+   spoken syllables they make together (2 on Лесно, 3 on Трудно), and once
+   it's right the letters slide into one card and the syllable is read.
 5. **Spell the word** (words only) — a word is read beside its picture, and
    the child taps shuffled letter tiles in order to fill its slots. Трудно
    adds two letters that aren't in the word.

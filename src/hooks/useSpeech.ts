@@ -31,7 +31,11 @@ export function useSpeech() {
   }, [])
 
   const speak = useCallback(
-    (text: string, onStart?: () => void) => {
+    /**
+     * `onEnd` also fires if the utterance errors or is cut off by the next
+     * one, so a caller chaining phrases should check it still wants the next.
+     */
+    (text: string, onStart?: () => void, onEnd?: () => void) => {
       if (!supported) return
       const synth = window.speechSynthesis
       // Only cancel if something is actually queued/playing — an
@@ -48,8 +52,14 @@ export function useSpeech() {
         setSpeaking(true)
         onStart?.()
       }
-      utterance.onend = () => setSpeaking(false)
-      utterance.onerror = () => setSpeaking(false)
+      utterance.onend = () => {
+        setSpeaking(false)
+        onEnd?.()
+      }
+      utterance.onerror = () => {
+        setSpeaking(false)
+        onEnd?.()
+      }
       synth.speak(utterance)
     },
     [voice],

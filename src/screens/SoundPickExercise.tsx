@@ -18,6 +18,14 @@ interface Props {
   /** `key` of the option that reads what is shown. */
   answer: string
   onComplete: (correctFirstTry: boolean) => void
+  /** Called whenever a sound button is tapped, before it speaks. */
+  onListen?: () => void
+  /** Called the moment the right answer is confirmed, before `onComplete`. */
+  onSolved?: () => void
+  /** How long the win stays on screen before the round ends. */
+  completeDelayMs?: number
+  /** Show `children` as they are, without the white card around them. */
+  bare?: boolean
 }
 
 // The buttons all open the same way ("Буквата …") and carry the same speaker, so colour is
@@ -34,7 +42,17 @@ const BUTTON_COLORS = [
  * Shows something written and a row of sound buttons. Tapping a button says
  * its phrase and selects it; „Готово“ checks the selected one.
  */
-export default function SoundPickExercise({ title, children, options, answer, onComplete }: Props) {
+export default function SoundPickExercise({
+  title,
+  children,
+  options,
+  answer,
+  onComplete,
+  onListen,
+  onSolved,
+  completeDelayMs = 1200,
+  bare = false,
+}: Props) {
   const { speak, speaking, supported } = useSpeech()
   const { playCorrect, playWrong } = useSoundEffects()
   const [selected, setSelected] = useState<string | null>(null)
@@ -45,6 +63,7 @@ export default function SoundPickExercise({ title, children, options, answer, on
 
   function handleListen(opt: SoundOption) {
     if (picked) return
+    onListen?.()
     setSelected(opt.key)
     setPlaying(opt.key)
     speak(opt.phrase)
@@ -55,7 +74,8 @@ export default function SoundPickExercise({ title, children, options, answer, on
     if (selected === answer) {
       setPicked(true)
       playCorrect()
-      setTimeout(() => onComplete(wrongPicks.size === 0), 1200)
+      onSolved?.()
+      setTimeout(() => onComplete(wrongPicks.size === 0), completeDelayMs)
     } else {
       playWrong()
       setWrongPicks((prev) => new Set(prev).add(selected))
@@ -69,13 +89,17 @@ export default function SoundPickExercise({ title, children, options, answer, on
     <div className="flex flex-1 flex-col items-center gap-5 px-6 py-4">
       <p className="text-center text-lg font-bold text-violet-800">{title}</p>
 
-      <div
-        className={`flex h-36 min-w-36 max-w-full shrink-0 items-center justify-center rounded-3xl bg-white px-5 text-8xl font-extrabold text-violet-700 shadow-lg ${
-          picked ? 'animate-pop ring-8 ring-emerald-400' : ''
-        }`}
-      >
-        {children}
-      </div>
+      {bare ? (
+        children
+      ) : (
+        <div
+          className={`flex h-36 min-w-36 max-w-full shrink-0 items-center justify-center rounded-3xl bg-white px-5 text-8xl font-extrabold text-violet-700 shadow-lg ${
+            picked ? 'animate-pop ring-8 ring-emerald-400' : ''
+          }`}
+        >
+          {children}
+        </div>
+      )}
 
       {/* Three sit in one row; in two columns the third would hang alone. */}
       <div className={`grid w-full max-w-xs gap-4 ${options.length === 3 ? 'grid-cols-3' : 'grid-cols-2'}`}>

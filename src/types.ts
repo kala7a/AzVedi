@@ -76,12 +76,14 @@ export interface PictureExercise extends ReadRound {
 }
 
 /**
- * A syllable's two letters, apart. The child taps each to hear it, then they
- * slide together and the syllable is read. Practice, so always won.
+ * A syllable's two letters, apart, each said aloud. The child picks which of
+ * the spoken syllables they make together; then they slide into one.
  */
 export interface BlendExercise {
   type: 'blend'
   target: ReadItem
+  /** Syllables to choose from, in on-screen order, including `target`. */
+  options: ReadItem[]
   cursive: boolean
 }
 
