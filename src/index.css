@@ -16,6 +16,11 @@ body {
   font-family: 'Baloo 2', 'Comic Sans MS', system-ui, sans-serif;
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior: none;
+  /* No selecting text, and no press-and-hold menu on iPhone: a child holds
+     a finger on a word and the phone goes into copy mode. */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 
 /*
