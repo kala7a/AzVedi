@@ -88,3 +88,6 @@ npm run dev      # start the dev server
 npm run build    # type-check + production build
 npm run lint     # oxlint
 ```
+
+The game is published to GitHub Pages and to https://azvedi.bg on every
+push to `main`; `deploy/README.md` covers the azvedi.bg server.

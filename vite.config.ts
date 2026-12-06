@@ -4,9 +4,9 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  // GitHub Pages serves this project from https://kala7a.github.io/AzVedi/,
-  // so all built asset URLs need the repo name as their base path. Keep it in
-  // step with the repo name: renaming the repo moves the site.
-  base: '/AzVedi/',
+  // Where the site lives, so built asset URLs point there. GitHub Pages
+  // serves it under the repo name (https://kala7a.github.io/AzVedi/), and
+  // azvedi.bg at the root; the azvedi.bg deploy builds with BASE_PATH=/.
+  base: process.env.BASE_PATH ?? '/AzVedi/',
   plugins: [react(), tailwindcss()],
 })
