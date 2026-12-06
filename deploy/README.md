@@ -72,7 +72,7 @@ nothing is reloaded and the other site carries on as it was.
 ### 5. HTTPS
 
 Only once `azvedi.bg` points at the server (`getent hosts azvedi.bg` shows
-`185.80.1.87`), since Let's Encrypt checks the domain from outside:
+the server's IP), since Let's Encrypt checks the domain from outside:
 
 ```sh
 apt install -y certbot python3-certbot-nginx
@@ -89,9 +89,9 @@ secret.
 
 | Name | Value |
 |---|---|
-| `VPS_HOST` | `185.80.1.87` |
+| `VPS_HOST` | the server's IP address |
 | `VPS_SSH_KEY` | the output of `cat /root/azvedi_deploy` (all of it, including the `BEGIN` and `END` lines) |
-| `VPS_KNOWN_HOSTS` | the output of `ssh-keyscan -t ed25519 185.80.1.87`, run on the VPS |
+| `VPS_KNOWN_HOSTS` | the output of `ssh-keyscan -t ed25519 <the server's IP>`, run on the VPS |
 
 Once `VPS_SSH_KEY` is saved, delete the private key from the server; it's
 only needed in GitHub:
@@ -99,6 +99,9 @@ only needed in GitHub:
 ```sh
 shred -u /root/azvedi_deploy
 ```
+
+The server's address is kept out of this repo on purpose: with Cloudflare's
+proxy on, it would otherwise give away the address the proxy hides.
 
 Then Actions → "Deploy to azvedi.bg" → Run workflow. Until the three
 secrets exist, the workflow skips the upload rather than failing.
